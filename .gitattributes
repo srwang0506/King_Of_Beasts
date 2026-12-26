@@ -1,0 +1,8 @@
+* -text
+*.blend binary
+*.jpg binary
+*.png binary
+*.bin binary
+*.gz binary
+*.glb binary
+舞台控制台.html linguist-generated=true
