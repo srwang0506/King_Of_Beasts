@@ -1,0 +1,10 @@
+页面
+正常使用直接打开上级的「舞台控制台.html」。若修改源码，在本目录用 Node.js 20+ 执行 npm ci 然后 node build.cjs。工具读取上一级的 show.json、art、brand.json、branding、index.json、meter.bin、field.bin 和本目录的模型，重新生成上一级的 HTML。重建前请另存个人修改。
+app.js 负责节目编排和交互。desk.js、desk.css 提供推杆、分屏、时间线插入、工程存取和独立输出。stage.js 负责环幕、屏幕材质和舞台道具。venue.js 构建场馆、台面、反射、灯具和线阵。backstage.js 为背箱近景。lights.js 负责光束和粒子。live.js 处理逐帧测光与主海报题字。models.gz 和 models.json 是从 Blender 提取的几何和材质。可使用 Blender 后台执行本目录的 sculpt.py 重新提取。
+node brand.cjs 会重建上级的字标轮廓、三角形与边线。节点和程序将题字轮廓映射至 branding 内的主海报原图。特制屏幕目录中是部分独立画面和建模源码，重建舞台时不需运行。
+录制速览的脚本在 montage.js，设置 MOVIE=1 后运行 node build.cjs 会额外构建本目录的录制.html。录制使用 Playwright、已安装的 Chrome 和 WebCodecs。启用 FAST=1 W=1440 H=810 运行 node record.cjs montage.txt 会在 clips 目录生成 41 个静音 H.264 片段，每段 60 帧，按编号顺序以 24 fps 合并。录制需要另备 playwright，普通使用不需要。已存在的分片默认跳过。
+
+编排、测光与 Blender
+node timing.mjs 可使用内置的画面变化统计值生成本目录中的 show.json 和对照记录.tsv。检查后可自行用其替换上一级的编排文件。网页导出的 v6 JSON 是中控工程，带场景和自编提示。在网页中用「导入」读取。在 Blender 中请用「导入中控编排.command」生成副本，勿直接用 v6 JSON 替换 show.json。原始节目表与帧数固定。编辑过的灯光在网页中可使用导入功能恢复，上级文件只用于重建时的默认值。
+meter.py 和 compare.py 供复核测量方法，依赖 NumPy 和 SciPy，重新分析时使用自备的无声 96 × 54 RGB24 数据和对应 JSON 元数据，主镜头放本目录 ingest/01.rgb、ingest/01.json 等，副镜头放 ingest/hz。元数据每段对应上级 index.json 中一条。测量文件与原片分开，重建网页及 Blender 时只需要已交付的测量数据。
+Blender 工程的重建、机位、渲染控制和续渲说明请看上一级 Blender/使用说明.txt。

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>万兽之王 · 演出中控台</title><style>/*STYLE*/</style></head>
+<body class="studio">
+<div id="viewport"><canvas id="stage"></canvas></div>
+<div id="shade"></div>
+<header class="chrome">
+ <div class="brand"><button id="brandButton" title="跳到谢幕题字" aria-label="万兽之王 · 跳到谢幕"><canvas class="titleMark"></canvas></button><i></i><div class="venue"><b>演出中控台</b><span>四面台　/　洛阳 06.14</span></div></div>
+ <div class="fileops"><span id="persist">本机保存</span>
+ <button id="undo" title="撤销修改 ⌘Z" aria-label="撤销"><i data-icon="undo"></i></button>
+ <button id="redo" title="重做 ⌘⇧Z" aria-label="重做"><i data-icon="redo"></i></button><em></em>
+ <button id="loadData">导入</button><button id="saveData">导出工程</button><input type="file" id="inputFile" hidden accept=".json,application/json">
+ <em></em><button id="project" title="在第二窗口监看舞台，双击可全屏">独立监看</button><button id="black"><i></i>黑场</button><button id="cinema" title="展开监看画面（V）"><i data-icon="expand"></i><span>全景</span></button>
+ </div>
+ </header>
+ <div id="monitor" class="chrome"><div id="onair"><i></i><span>舞台监看</span><b></b></div><div class="group tools">
+  <button id="cameraButton" title="选择机位（C）"><i data-icon="camera"></i><span id="cameraName">东南看台</span><i data-icon="down"></i></button>
+  <button id="orbit" title="自动环绕（O）" aria-label="自动环绕"><i data-icon="orbit"></i></button>
+  <button id="still" title="保存当前画面（P）" aria-label="保存画面"><i data-icon="photo"></i></button>
+  <button id="record" title="录制无声视频" aria-label="录制无声视频"><i data-icon="rec"></i></button>
+  <button id="full" title="全屏（F）" aria-label="全屏"><i data-icon="full"></i></button>
+  <button id="help" title="操作与资料（?）" aria-label="说明"><i data-icon="info"></i></button>
+ </div>
+</div>
+<div id="watchbar" class="chrome"></div>
+<div id="cams" class="pop" hidden></div>
+<div id="tip" class="chrome">拖动旋转　·　滚轮缩放　·　双击屏幕选区</div>
+<button id="stopReel" hidden title="停止亮点连播"></button>
+<div id="recorder" hidden><i></i> <span>00:00</span>　停止录制</div>
+<div id="toast" hidden></div>
+<footer class="chrome">
+ <div class="now">
+   <button id="songName" title="打开节目单"><small><strong id="currentNum">03</strong> <span>/ 41</span></small><b id="title"></b><i data-icon="up"></i></button>
+   <button id="cueName" title="点击编辑当前提示"><i id="swatches"></i><span id="label"></span></button>
+   <div class="timebox"><div id="frameControls"><button id="prevF" title="上一帧（,）">−</button><button id="frameTag" title="查看逐帧测光"></button><button id="nextF" title="下一帧（.）">＋</button></div><button id="spanMode" title="切换本曲或全场进度">本曲</button><output id="pos">00:00</output><em>/</em><span id="end">00:00</span></div>
+ </div>
+ <div id="seek" role="slider" tabindex="0" aria-label="演出进度" aria-valuemin="0"><canvas id="trace"></canvas><div id="segments"></div><div id="past"></div><div id="markers"></div><div id="needle"></div><span id="scrubLabel" hidden></span></div>
+ <div class="transport">
+  <div class="group left">
+   <button id="list" class="solid" title="节目单（L）"><i data-icon="list"></i><span>节目单</span></button>
+   <button id="loop" title="单曲循环" aria-label="单曲循环"><i data-icon="loop"></i></button>
+   <button id="speed" title="切换倍速">1×</button>
+  </div>
+  <div class="group center">
+   <button id="back" title="上一段" aria-label="上一段"><i data-icon="prev"></i></button>
+   <button id="prevCue" title="上一灯光提示（左方向键）" aria-label="上一灯光提示"><i data-icon="step"></i></button>
+   <button id="play" title="播放或暂停（空格）" aria-label="播放"><i data-icon="play"></i></button>
+   <button id="nextCue" title="下一灯光提示（右方向键）" aria-label="下一灯光提示"><i data-icon="step"></i></button>
+   <button id="next" title="下一段" aria-label="下一段"><i data-icon="prev"></i></button>
+  </div>
+  <div class="group right"><button id="go" title="下一条提示，按编排渐变播放">GO <i data-icon="go"></i></button>
+   <button id="clean" title="隐藏界面（H）" aria-label="隐藏界面"><i data-icon="clean"></i></button>
+   <button id="autoCam" title="按节目切换导播机位"><i data-icon="film"></i><span>导播</span></button>
+   <button id="control" class="solid" title="灯光与机关（D）"><i data-icon="mix"></i><span>中控台</span></button>
+  </div>
+ </div>
+</footer>
+<div id="rack" class="chrome"><div id="racktop">
+<div class="banktitle">灯组推杆</div><button id="allChannels">全选</button><button id="linkChannels" title="也可以按 Shift 连选">多选</button><button id="locateGroup" title="自动选择对应机位">看选区</button><span id="soloHint"></span><button id="unSolo">清除独亮</button><button id="bankReset">推杆归位</button></div><div id="strips"></div></div>
+<button id="restore" hidden>显示界面</button>
+<aside id="playlist" class="drawer" hidden>
+ <div class="paneltitle"><h2>节目单</h2><span>41 段　03:16:18</span><button data-close aria-label="关闭"><i data-icon="close"></i></button></div>
+ <input id="search" type="search" autocomplete="off" placeholder="搜索曲目或编号" aria-label="搜索曲目或编号">
+ <div class="scroll" id="tracks"></div>
+ <div class="under"><button id="fromStart"><i data-icon="play"></i>从头播放</button><button id="locate">当前段</button><button id="showcase">亮点连播</button></div>
+</aside>
+<aside id="console" class="drawer" hidden>
+ <div class="paneltitle"><span class="cueLamp"></span><strong id="cueNo">CUE 001</strong><span id="editState"></span><button id="hold" title="保持当前参数，跨提示手动操作">手动保持</button><button data-close aria-label="关闭"><i data-icon="close"></i></button></div>
+ <nav><button data-tab="lamp" class="active">灯光</button><button data-tab="wall">屏幕</button><button data-tab="mechanism">机械</button><button data-tab="airFX">特效</button><button data-tab="mem">场景</button><button data-tab="sheet">编排</button><button data-tab="meterPanel">测光</button></nav>
+ <div class="scroll adjust">
+ <section id="lamp">
+  <div class="sec"><label id="focusGroup">顶架 · 南</label><button id="resetGroup">还原选区</button></div>
+  <div id="padgrid"><div id="aim" role="group" aria-label="拖动调节水平和俯仰"><i></i><b></b><em></em></div><div id="aimValues"></div></div>
+  <div id="zoneTint"><input type="color" id="beamTint" aria-label="光束颜色"><div id="tints"></div><button id="useProgram">跟随</button></div>
+  <div class="sec line"><label>全场灯光</label><input type="checkbox" id="lights" checked role="switch" aria-label="启用光束"></div>
+    <div class="pair"><label><input type="color" id="a">主灯</label><label><input type="color" id="b">辅灯</label></div>
+    <div class="options" id="patterns"></div>
+    <div id="lightSliders"></div>
+    <div class="sec line"><label>看台灯海</label><input type="checkbox" id="crowd" checked role="switch" aria-label="看台灯海"></div>
+  
+  <div id="crowdCtrl"></div><div class="pair"><label><input id="crowdTint" type="color">灯海颜色</label><button id="crowdAuto">跟随节目</button></div>
+ </section>
+ <section id="wall" hidden><div class="sec"><label>LED 环幕与角屏</label><input type="checkbox" id="screens" role="switch" checked aria-label="屏幕开关"></div>
+    <div class="poster"><img id="artPic" alt="LED画面"></div>
+    <div class="selectrow"><button id="artPrev" title="上一张">‹</button><select id="art" aria-label="屏幕画面"></select><button id="artNext" title="下一张">›</button></div>
+    <div id="lumSlider"></div>
+    
+  <div class="sec line"><label>分屏路由</label><button id="wallClear">全部同步</button></div>
+  <div id="wallKeys"></div><div class="sec"><label id="wallLabel"></label><button id="wallLink">跟随主画面</button></div>
+  <div id="wallGain"></div><div class="sec"><small>点击素材发送至选区</small><button id="wallFocus">正对屏幕</button></div><div id="gallery"></div>
+ </section>
+ <section id="mechanism" hidden>
+  <div class="sec"><label>中央白狐升降台</label><button id="focusLift">升起并近看</button></div>
+  <div id="rigPic"></div><div id="sculptControls"></div><div class="options thirds"><button id="liftOut">落下</button><button id="liftMid">半程</button><button id="liftIn">升起</button></div>
+  <div class="sec line"><label>环幕与台口</label><button id="hoistView">查看吊机</button></div><div id="stageSliders"></div>
+  <div class="options thirds"><button id="closeRig">合幕</button><button id="splitRig">分层</button><button id="turnRig">翻转百叶</button></div>
+  <div class="sec line"><label>台面设备</label><button id="rigHome">回到全景</button></div>
+  <div id="switches"></div><div id="rigCams" class="options thirds"></div>
+ </section>
+ <section id="airFX" hidden><div class="sec"><label>空气特效</label><input type="checkbox" id="fxOn" checked role="switch" aria-label="空气特效"></div>
+    <div class="options thirds" id="effects"></div>
+    <div id="fxSliders"></div>
+    
+  <div class="sec line"><label>灯光与空气</label></div><div id="airCtrl"></div>
+  <div class="sec line"><label>看台气氛</label></div><div class="options thirds" id="vibes"></div>
+  <p>光雾控制灯束在空气里的可见度。改变下落速度、粒子密度后播放可看运动效果。</p>
+ </section>
+ <section id="mem" hidden>
+  <div class="sec"><label>场景记忆</label><button id="slotMode">存入场景</button></div>
+  <div id="banks"></div><p id="slotHelp">点空位保存当前设置，点已有场景直接调用。先点「存入场景」可覆盖已有场景。</p>
+  <div class="sec line"><label>预设</label></div><div id="looks"></div>
+  <div class="sec line"><label>编排操作</label></div>
+  <div class="options thirds"><button id="copyCue">复制参数</button><button id="pasteCue">粘贴参数</button><button id="applyAll">应用到本曲</button></div>
+  <p>场景记录灯光、分屏、机构、特效和所选机位。黑场、独亮、总控推杆与监看开关独立于场景。</p>
+ </section>
+ <section id="sheet" hidden>
+  <div class="sec"><label id="sheetTitle"></label><button id="playCue">从入点播放</button></div><div id="fadeTime"></div><div class="options" id="cueTools"><button id="cueInsert">此帧插入提示</button><button id="cueDelete">移除自编提示</button></div>
+  <div id="cues"></div><h4>舞美编排</h4><p id="design"></p><h4>现场抽样</h4><p id="evidence"></p>
+ </section>
+<section id="meterPanel" hidden>
+    <div class="sec"><label id="srcName"></label><span id="precise"></span></div>
+    <div class="jumpwrap"><button id="frameMinus" title="上一帧">−</button><label>工程帧<input type="number" min="1" step="1" max="282672" id="frameJump"></label><button id="framePlus" title="下一帧">＋</button></div>
+    <div class="sourceLine"><a id="sourceJump" target="_blank" rel="noopener">原录像对照 ↗</a><span id="sourceFrame"></span></div>
+    <div class="sec">分区亮度<span id="region"></span></div>
+    <div class="lanes" id="barA"></div><div class="lanes" id="barB"></div>
+    <div class="sourceLine"><b id="cUp"></b><b id="cMid"></b><b id="cDown"></b></div>
+    <div id="observed"></div>
+    <div class="slider"><label for="follow">实拍跟随</label><input id="follow" type="range" min="0" max="100" step="1" value="100"><output id="followN">100%</output></div>
+    <p id="noteHere" hidden>灯色已手调，优先采用手调值。</p>
+    <div class="sec"><label for="mirror">台面实时反射</label><input id="mirror" type="checkbox" checked role="switch"></div>
+    <p>上下各 12 区来自洛阳 A2 录像的画面亮度。上、中、下色块为画面提取色。30 帧来源按时间换算为 24 帧工程。画面受机位、转播与遮挡影响，实际灯具参数、机关和其他方向通过建模补全。</p>
+    <button id="showEnd">看谢幕题字 ↗</button></section>
+  </div>
+ <div class="under"><button id="restoreCue">还原本提示</button><button id="storeLook">存场景</button><button id="writeCue">写入提示</button></div>
+</aside>
+<dialog id="sceneDialog"><form id="sceneForm"><h3 id="sceneHeading">存储场景</h3><input type="text" id="sceneName" maxlength="22" placeholder="场景名称" required><div class="row"><button type="button" id="sceneDelete">删除</button><button type="button" id="sceneCancel">取消</button><button type="submit" id="sceneOK">保存</button></div></form></dialog>
+<dialog id="about"><div class="paneltitle"><h2>使用指南</h2><button data-close aria-label="关闭"><i data-icon="close"></i></button></div>
+ <div class="scroll"><p>拖动鼠标或单指绕场，滚轮或双指缩放，右键平移。选择机位重新取景。点击时间旁的「本曲」可切到全场时间轴。进度条上的分隔线对应灯光提示或节目分界。</p>
+ <h4>操作演出</h4><p>节目单可跳转到 41 段节目，点「亮点」查看舞美取景。GO 从下一条提示的入点播放。「编排」页可以在任意空白帧插入自编提示，默认即时切换，再调整渐变时长。「独立监看」可另开输出窗口，双击切换全屏。空格播放或暂停，左右切提示，上下换曲，英文逗号和句号逐帧移动。点击帧号进入测光和精确定位。右上角黑场可切断或恢复预演输出，录制仅包含舞台画面。</p>
+<h4>控制灯组</h4><p>下排每条推杆对应一个方向。点通道名选中，按 Shift 或开启「多选」可同时调色和瞄准。M 关闭本组，S 只看选中的独亮组。点色块、拖动坐标盘和滑块实时调节，双击坐标盘回中。总控推杆调节整幅舞台输出。点全景或按 V 放大画面，再按一次返回。</p>
+<h4>调屏与机械</h4><p>双击画面中的 LED 屏可选中分区，或在屏幕页选择上、下环幕、角屏、台口，再点击素材发到该区。机械页可调节升降台、旋转、分层、百叶、台口和设备显隐。</p>
+<h4>记忆与回放</h4><p>直接调整会写入当前提示。开启「手动保持」后，手动参数跨提示保留，点击「写入提示」提交到当前时刻所属的提示，退出保持即回到编排。场景页可保存、调取 8 个记忆，或将一套设置应用到本曲。⌘Z 撤销，⌘⇧Z 重做。网页本机自动保存编排和场景，跨电脑或浏览器请导出工程。导入兼容上一版同时间线的编排文件。</p>
+<h4>取景快捷键</h4><p>1–4 南、东、北、西　·　C 切机位　·　O 环绕<br>P 保存图片　·　F 全屏　·　H 隐藏界面　·　Esc 返回</p>
+ <h4>资料与范围</h4><p>逐帧分析洛阳 6 月 14 日录像的可见亮度与色彩，并参考其他场次。编排、灯色、机械行程与发光效果属于舞美预演，转播人物已用无人物画面代替。互动版采用实时近似光效，和 Blender 的离线渲染有差异。全片静音。</p>
+ <p class="links"><a href="https://www.bilibili.com/video/BV1PSLd63EEs/" target="_blank" rel="noopener">洛阳录像 ↗</a>　<a href="https://www.adonvision.com/work/king-of-beasts" target="_blank" rel="noopener">ADON 官方海报 ↗</a>　<a href="https://sina.cn/news/detail/5330421653180725.html" target="_blank" rel="noopener">巡演字标对照 ↗</a></p>
+ </div></dialog>
+<div id="loader"><div class="loading"><canvas class="titleMark" aria-label="万兽之王"></canvas><span>四面台　/　加载场馆</span><div></div></div></div>
+<script>/*APP*/</script></body></html>

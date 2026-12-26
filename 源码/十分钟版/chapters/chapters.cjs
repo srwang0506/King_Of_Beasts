@@ -1,0 +1,25 @@
+// node chapters.cjs  ·  10 分钟 / 24 fps
+const fs = require('node:fs'), assert = require('node:assert/strict')
+const show = require('../../../show.json')
+const frames = show.map(s => Math.round(s.start * 14400 / 11778)).concat(14400)
+const pad = n => String(n).padStart(2, '0')
+const time = sec => [Math.floor(sec / 3600), Math.floor(sec / 60) % 60, sec % 60].map(pad).join(':')
+const tc = f => time(Math.floor(f / 24)) + ':' + pad(f % 24)
+const title = s => pad(s.id) + ' ' + s.title.replace(/^Opening$/, '开场').replace(/^Ending$/, '谢幕')
+  .replace(/^Vcr(\d+)$/i, (_, n) => 'VCR ' + pad(n)).replace(/^Talk(\d+)$/i, (_, n) => 'Talk ' + pad(n)).replace(/Time$/, '时刻')
+const meta = [';FFMETADATA1'], table = ['章节\t原场开始\t原场结束\t视频开始（时:分:秒:帧）\t视频结束（时:分:秒:帧）\t起帧（从0计）\t止帧（不含）\t帧数']
+assert.equal(show.length, 41)
+assert.equal(frames[0], 0)
+for (const [i, s] of show.entries()) {
+  const a = frames[i], b = frames[i+1], end = s.start + s.duration, name = title(s)
+  assert.equal(s.id, i+1)
+  assert.equal(end, show[i+1]?.start ?? 11778)
+  assert(a < b && Math.abs(a - s.start * 14400 / 11778) <= .5)
+  assert(!/[\t\r\n=;#\\]/.test(name))
+  meta.push('[CHAPTER]', 'TIMEBASE=1/24', 'START='+a, 'END='+b, 'title='+name)
+  table.push([name, time(s.start), time(end), tc(a), tc(b), a, b, b-a].join('\t'))
+}
+assert.equal(tc(frames.at(-1)), '00:10:00:00')
+fs.writeFileSync(__dirname+'/chapters.ffmetadata', meta.join('\n')+'\n')
+fs.writeFileSync(__dirname+'/章节对照.tsv', '\uFEFF'+table.join('\n')+'\n')
+console.log('41 段连续，原场 03:16:18，视频 00:10:00:00，14400 帧。')

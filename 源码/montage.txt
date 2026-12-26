@@ -1,0 +1,8 @@
+fs.mkdirSync('clips',{recursive:true})
+for(let j=0;j<(+process.env.N||41);j++){
+ let dest='clips/'+String(j+1).padStart(2,'0')+'.h264'
+ if(fs.existsSync(dest))continue
+ let data=await page.evaluate(j=>window.cutFilm(j),j)
+ fs.writeFileSync(dest,Buffer.from(data,'base64'))
+ console.log(j+1,Math.round(data.length*.75),new Date().toISOString().slice(11,19))
+}
