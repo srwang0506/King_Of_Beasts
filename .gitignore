@@ -1,0 +1,14 @@
+.DS_Store
+._*
+__pycache__/
+*.pyc
+*.blend[0-9]*
+node_modules/
+*.part
+*.tmp
+*.mp4
+/Blender/万兽之王_纯舞台.blend
+/源码/十分钟版/shots/
+/源码/十分钟版/film.html
+/源码/录制.html
+/源码/clips/
