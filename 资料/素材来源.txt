@@ -1,0 +1,19 @@
+分段与观察
+洛阳 6 月 14 日　Untitled_2002　https://www.bilibili.com/video/BV1PSLd63EEs/
+洛阳 6 月 13 日　抓猫男　https://www.bilibili.com/video/BV1txJK6EErJ/
+杭州高位　https://www.bilibili.com/video/BV1MvuG6gEnD/
+洛阳 6 月 14 日主机位用于逐帧测光，副机位测色表来自杭州录像的 8 个分段。控制台实际屏幕采用无人版本。节目时长以分段录像为基准，现场演出与录像可能有出入。
+灯具与舞台资料　https://www.acmelighting.com/Info/detail/cat_id/29/id/11408
+舞台概念　https://design.museaward.com/winners-info.php?id=39638
+部分屏幕画面取自 ADON Vision 公开作品页，按屏幕比例截取并用于个人预演，权利归原作者。巡演原始屏幕视频与音轨未随工程附送。
+https://www.adonvision.com/work/king-of-beasts
+荒原　https://www.adonvision.com/work/p-733833/a9d42be2b6.jpg
+红瞳　https://www.adonvision.com/work/p-733833/850d558c53.jpg
+崩解　https://www.adonvision.com/work/p-733833/5ae9768dab.jpg
+碎片　https://www.adonvision.com/work/p-733833/a44292fcc1.jpg
+白狐　https://www.adonvision.com/work/p-733833/bea0e0d3e6.jpg
+机械环　https://www.adonvision.com/work/p-733833/262c6d2c14.jpg
+苔原　https://www.adonvision.com/work/p-733833/e02af8b615.jpg
+其他画面为建模和程序绘制的舞美意象。红手机械道具采用无人白笼布景渲染，废墟、纤维和粉钻重新制作，漩涡为水面着色器生成。中央卧狐、西端立狮和东端青象的影像依据见 造型核对.md。动物雕塑细节和原始模型来源见 Blender/beasts_assets/LICENSE.txt。
+Three.js、esbuild 许可证见源码目录。
+巡演主海报字标的原始出处和对应链接见 字标来源.md。

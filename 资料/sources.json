@@ -1,0 +1,47 @@
+[
+  {
+    "file": "sz-add-large.jpg",
+    "dimensions": "6000 × 8000",
+    "credit": "万兽之王巡回演唱会官方账号",
+    "caption": "深圳站加场海报，2026 年 8 月 10 日",
+    "page": "https://sina.cn/news/detail/5330421653180725.html",
+    "image": "https://wx1.sinaimg.cn/large/0099MMfWly1ifyvkp4i3mj34mo6684r4.jpg",
+    "sha256": "5020b841a8c795dbf2c3ec8341b437c0337dca68be7ec7cd5b2bdf6a5295012a"
+  },
+  {
+    "file": "gztix-large.jpg",
+    "dimensions": "4000 × 5333",
+    "credit": "大麦官方微博",
+    "caption": "广州站预售海报",
+    "page": "https://www.sina.cn/news/detail/5268815077703880.html",
+    "image": "https://wx4.sinaimg.cn/large/001SA3p8gy1iaicc98123j63344457wm02.jpg",
+    "sha256": "95b44f2cc39057942ccea9e20da319c545ffb4aa4c607f2853fba30a65e3b829"
+  },
+  {
+    "file": "ADON-巡演主海报.jpg",
+    "dimensions": "1383 × 2048",
+    "credit": "ADON 巡演导演与平面摄影作品页",
+    "caption": "群兽与提线主视觉",
+    "page": "https://www.adonvision.com/work/king-of-beasts",
+    "image": "https://www.adonvision.com/work/p-733833/1a8b1adb3a.jpg",
+    "sha256": "5a2d25f73a0ea120e66422fc0feed1edd8a65373c653d21526f17064e225aa83"
+  },
+  {
+    "file": "ADON-银环竖幅.jpg",
+    "dimensions": "1536 × 2048",
+    "credit": "ADON 巡演导演与平面摄影作品页",
+    "caption": "银环主题竖幅",
+    "page": "https://www.adonvision.com/work/king-of-beasts",
+    "image": "https://www.adonvision.com/work/p-733833/25f8e5867e.jpg",
+    "sha256": "a81c6c90c01abcfee8b6f170337813196ff70a0495f9f3a2f30f32c4f18d09c4"
+  },
+  {
+    "file": "ADON-银环横幅.jpg",
+    "dimensions": "2048 × 1152",
+    "credit": "ADON 巡演导演与平面摄影作品页",
+    "caption": "银环主题横幅",
+    "page": "https://www.adonvision.com/work/king-of-beasts",
+    "image": "https://www.adonvision.com/work/p-733833/5768c64ea5.jpg",
+    "sha256": "368c412b1e94b7cdf445ab461664dda2e854aa076bf7f8f1e05a9d5aebe8c5a5"
+  }
+]
