@@ -1,0 +1,14 @@
+中央白狐、金狮和青象
+
+中央卧狐按《动物世界》机位中的尖耳、红眼、蜷身轮廓和低台重新建模。头面、眼睑、绕腹长尾、毛束和橙红色食盘由 recumbent.py 生成。未见的背部、底面、食盘材质和局部细节为创作推定。
+
+场边金狮和青象参考杭州开场大远景。狮子朝台内，立在岩石上，尾梢微翘。对面浅青色象扬起弯曲的长鼻。两边都是带白色点灯的黑色八角台。模型有头部、尾部、象耳、长鼻和象牙的姿态调整，材质、台面装配和尺寸为推定。造型参考机位见
+https://www.bilibili.com/video/BV1MvuG6gEnD/?p=1
+https://www.bilibili.com/video/BV1PSLd63EEs/?p=8
+
+基础网格为 Grab3D 的 Lion 与 Elephant，两份源文件各 800000 个三角面，许可 CC0 1.0
+https://grab3d.com/models/animals/lion/
+https://grab3d.com/models/animals/elephant/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+预演未使用主办方的实体雕塑制作文件。场边物体可用调光台上的两端兽像开关隐藏。
